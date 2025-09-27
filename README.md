@@ -6,14 +6,22 @@ BOTSPO is a compact, reproducible framework to **design and optimize long time-s
 3. **Bayesian Optimization (BoTorch + GPs)** to efficiently search the 10D parameter space.
 4. An optional **LSTM regressor** to learn sequence→scalar mappings and compare sampling strategies (Random / LHS / Sobol / BO).
 
-> This repo is derived from your `BOTSPO_Sampling.ipynb`, modularized for clarity and ease of use.
+---
+
+## Reference
+
+This work is connected to the following publication and its broader research context:
+
+**Karkaria, Vispi, Anthony Goeckner, Rujing Zha, Jie Chen, Jianjing Zhang, Qi Zhu, Jian Cao, Robert X. Gao, and Wei Chen.**
+*"Towards a digital twin framework in additive manufacturing: Machine learning and bayesian optimization for time series process optimization."*
+*Journal of Manufacturing Systems* 75 (2024): 322–332.
 
 ---
 
 ## Quickstart
 
 ```bash
-# create env (example with uv or pip)
+# create environment (example with pip)
 pip install -e .
 # or: pip install .
 ```
@@ -60,6 +68,7 @@ tests/
 ---
 
 ## Method
+
 - **Parametric generator (10D, [0,1]^10)** → rescaled to frequency, amplitude, phase, trend, seasonality, and their slopes; output is min–max normalized to `[400,700]`.
 - **Simulator** → transforms series by `sin(x)+cos(x)` and sums to a scalar.
 - **BO loop** → GP (SingleTaskGP), UCB acquisition, sequential refit, track best-so-far.
@@ -69,6 +78,7 @@ tests/
 ---
 
 ## Notes & Tips
+
 - Tune UCB `--beta` for exploration/exploitation (try 0.1–5.0).
 - Replace `simulator.py` with your real process model without changing APIs.
 - Long sequences are memory-heavy; consider downsampling or shorter `seq_len` in `build_series_dataset` for quick experiments.
@@ -76,4 +86,5 @@ tests/
 ---
 
 ## License
+
 MIT
