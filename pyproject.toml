@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "botsppo"
+version = "0.1.0"
+description = "BOTSPO: Bayesian Optimization of Time-Series Profiles with a Parametric Fourier Operator"
+authors = [{name="Vispi Nevile Karkaria"}]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "tqdm>=4.66",
+  "torch>=2.2.0",
+  "gpytorch>=1.12",
+  "botorch>=0.10.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
